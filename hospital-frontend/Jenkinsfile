@@ -1,9 +1,17 @@
 pipeline {
     agent any
+    environment {
+        BACKEND_URL = "http://localhost:8081"
+    }
     stages {
-        stage('Install dependencies') {
+        stage('Checkout') {
             steps {
-                sh 'npm install --no-audit --no-fund'
+                git url: 'https://github.com/sachinyaganti/CICD_LABEXAM_HMS.git'
+            }
+        }
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm install'
             }
         }
         stage('Build') {
@@ -11,24 +19,13 @@ pipeline {
                 sh 'npm run build'
             }
         }
-        stage('Docker Build & Push') {
+        stage('Deploy') {
             steps {
-                script {
-                    def imageName = "hospital-frontend:${env.BUILD_NUMBER}"
-                    sh "docker build -t $imageName ."
-                    // Uncomment and set your registry below to push
-                    // sh "docker tag $imageName <your-registry>/hospital-frontend:${env.BUILD_NUMBER}"
-                    // sh "docker push <your-registry>/hospital-frontend:${env.BUILD_NUMBER}"
-                }
+                sh '''
+                mkdir -p /var/www/html/hms-frontend
+                cp -r dist/* /var/www/html/hms-frontend/
+                '''
             }
-        }
-    }
-    post {
-        success {
-            echo 'Build and Docker image creation successful.'
-        }
-        failure {
-            echo 'Build failed.'
         }
     }
 }
