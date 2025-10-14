@@ -1,11 +1,10 @@
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/75a6b670-423b-40b3-aa58-3ab34998d836" />﻿# CICD_LABEXAM_HMS
-
 The GitHub repository CICD_LABEXAM_HMS appears to be a project focused on implementing Continuous Integration and Continuous Deployment (CI/CD) practices for a Hospital Management System (HMS).
 
 
 🏥 Project Overview
 
 While the repository lacks a detailed description, its structure suggests a comprehensive approach to CI/CD for a hospital management application.
+
 
 🔧 Key Components
 
@@ -19,6 +18,7 @@ GitHub Actions (.github/workflows): Contains workflow files for automating tasks
 
 VS Code Settings (.vscode): Includes configuration files for Visual Studio Code, possibly to standardize development environments.
 
+
 🛠️ Technologies Used
 
 The repository utilizes a combination of technologies:
@@ -31,9 +31,11 @@ Docker: Indicated by the presence of a Dockerfile, suggesting containerization o
 
 Jenkins & GitHub Actions: For automating the CI/CD pipeline.
 
+
 📄 README File
 
 The repository includes a README.md file, which is currently empty. This file could be updated to provide more detailed information about the project, setup instructions, and usage guidelines.
+
 
 🚀 Getting Started
 
@@ -49,6 +51,9 @@ Set Up Frontend: Follow instructions in the hospital-frontend directory to set u
 
 Configure CI/CD: Review and configure the Jenkinsfile and GitHub Actions workflows as needed.
 
+
 📤 Preview
 You can check out the reference deployed project or the preview of the website of hospital management system by the following link: 
 https://sachinyaganti.github.io/CICD_LABEXAM_HMS/
+
+<img width="1910" height="936" alt="image" src="https://github.com/user-attachments/assets/81ce58f8-7a97-4ff0-9b0d-248fa875075c" />
