@@ -1,11 +1,7 @@
 name: Deploy hospital-frontend to GitHub Pages
 
 on:
-  push:
-    branches: [ main ]
-    paths:
-      - 'hospital-frontend/**'
-      - '.github/workflows/frontend-pages.yml'
+  # Manual only to avoid conflicts with branch-based gh-pages approach
   workflow_dispatch:
 
 permissions:
