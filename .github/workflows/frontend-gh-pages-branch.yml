@@ -37,16 +37,16 @@ jobs:
           GITHUB_ACTIONS: 'true'
 
       - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: hospital-frontend/dist
+          publish_branch: gh-pages
+          force_orphan: true
+
+      - name: Add site link to summary
         run: |
-          cd hospital-frontend
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin gh-pages || true
-          git checkout --orphan gh-pages
-          git reset --hard
-          rm -rf ./* .[^.]* || true
-          cp -r dist/* .
-          touch .nojekyll
-          git add -A
-          git commit -m "Publish site $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
-          git push -f origin gh-pages
+          OWNER=$(echo "${{ github.repository }}" | cut -d'/' -f1)
+          REPO=$(echo "${{ github.repository }}" | cut -d'/' -f2)
+          echo "### Live site (branch-based)" >> $GITHUB_STEP_SUMMARY
+          echo "https://$OWNER.github.io/$REPO/" >> $GITHUB_STEP_SUMMARY
